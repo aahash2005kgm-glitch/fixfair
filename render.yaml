@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: fixfair
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:////data/fixfair.db
+      - key: UPLOAD_DIR
+        value: /data/uploads
+      - key: ENABLE_DEMO_MODE
+        value: "true"
+      - key: DEMO_ORGANISER_PASSWORD
+        value: FixFairOrg!2026
+      - key: DEMO_TECHNICIAN_PASSWORD
+        value: FixFairTech!2026
